@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GymApp ayuda a organizar la inscripción y consulta de socios de un gimnasio."
+    />
+    <meta name="theme-color" content="#F3F4F6" />
+    <title>GymApp | Gestión sencilla para tu gimnasio</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="landing-page">
+    <header class="landing-container landing-nav">
+      <a class="landing-brand" href="./index.html" aria-label="GymApp, inicio">
+        <span class="landing-mark" aria-hidden="true">🏋️</span>
+        <span>GymApp</span>
+      </a>
+      <a class="landing-nav-link" href="#funciones">Funciones</a>
+    </header>
+
+    <main>
+      <section class="landing-container landing-hero" aria-labelledby="hero-title">
+        <div>
+          <p class="landing-eyebrow">Gestión simple para gimnasios</p>
+          <h1 id="hero-title" class="landing-title">
+            Más tiempo para entrenar. <span>Menos papeleo.</span>
+          </h1>
+          <p class="landing-intro">
+            GymApp organiza el registro y la consulta de socios en una experiencia
+            clara, rápida y fácil de usar desde recepción.
+          </p>
+          <div class="landing-actions">
+            <a class="landing-button landing-button-primary" href="./pages/login.html">
+              Acceso administrador
+            </a>
+            <a class="landing-button landing-button-secondary" href="#funciones">
+              Conocer el proyecto
+            </a>
+          </div>
+        </div>
+
+        <aside class="landing-preview" aria-label="Vista previa de la gestión de socios">
+          <div class="landing-preview-header">
+            <h2>Socios inscritos</h2>
+            <span class="landing-preview-label">Vista previa</span>
+          </div>
+          <div class="landing-preview-body">
+            <div class="landing-stat">
+              <span class="landing-stat-label">Registros de ejemplo</span>
+              <span class="landing-stat-value">03</span>
+            </div>
+            <div class="landing-member">
+              <div>
+                <span class="landing-member-name">Ana Ruiz</span>
+                <span class="landing-member-plan">Plan mensual</span>
+              </div>
+              <span class="landing-member-status">Socio</span>
+            </div>
+            <div class="landing-member">
+              <div>
+                <span class="landing-member-name">Carlos Pérez</span>
+                <span class="landing-member-plan">Plan anual</span>
+              </div>
+              <span class="landing-member-status">Socio</span>
+            </div>
+            <div class="landing-member">
+              <div>
+                <span class="landing-member-name">Luisa Mora</span>
+                <span class="landing-member-plan">Plan trimestral</span>
+              </div>
+              <span class="landing-member-status">Socio</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="funciones" class="landing-container landing-section" aria-labelledby="features-title">
+        <header class="landing-section-heading">
+          <h2 id="features-title">Lo esencial, en un solo lugar</h2>
+          <p>
+            Una herramienta directa para llevar el control diario de los socios
+            sin perder tiempo buscando datos en un cuaderno.
+          </p>
+        </header>
+        <div class="landing-features">
+          <article class="landing-feature">
+            <span class="landing-feature-icon" aria-hidden="true">✍️</span>
+            <h3>Inscripción ordenada</h3>
+            <p>Registra los datos principales y el plan de cada socio.</p>
+          </article>
+          <article class="landing-feature">
+            <span class="landing-feature-icon" aria-hidden="true">🔎</span>
+            <h3>Consulta rápida</h3>
+            <p>Encuentra la información de los socios desde un panel claro.</p>
+          </article>
+          <article class="landing-feature">
+            <span class="landing-feature-icon" aria-hidden="true">🧭</span>
+            <h3>Flujo sencillo</h3>
+            <p>Gestiona el listado con acciones visibles y estados comprensibles.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-container">
+        <p>GymApp · Proyecto académico de gestión de socios.</p>
+        <p>El login sigue siendo una maqueta y el panel conectado a la API funciona en el entorno local.</p>
+      </div>
+    </footer>
+  </body>
+</html>

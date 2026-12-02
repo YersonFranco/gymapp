@@ -27,11 +27,9 @@ No se utilizan frameworks de JavaScript.
 ```text
 gymapp/
 ├── api/
-│   ├── db.json              # Datos iniciales de administradores y socios
-│   ├── package.json         # Dependencias y comando de JSON Server
-│   └── package-lock.json
+│   └── db.json              # Datos iniciales de administradores y socios
 ├── css/
-│   └── .gitkeep             # Reserva la carpeta para estilos propios
+│   └── styles.css           # Tipografía compartida y estilos de la portada
 ├── js/
 │   ├── .gitkeep
 │   ├── api.js               # Peticiones HTTP y manejo de errores
@@ -40,6 +38,9 @@ gymapp/
 ├── pages/
 │   ├── login.html           # Maqueta del inicio de sesión
 │   └── panel.html           # Formulario y listado de socios
+├── index.html               # Portada estática para GitHub Pages
+├── package.json             # Dependencia de JSON Server y script api
+├── package-lock.json
 ├── .github/
 │   └── pull_request_template.md
 ├── .gitignore
@@ -56,24 +57,31 @@ gymapp/
 Desde la raíz del repositorio, instala las dependencias:
 
 ```bash
-npm --prefix api install
+npm install
 ```
 
 Inicia JSON Server:
 
 ```bash
-npm --prefix api run api
+npm run api
 ```
 
-El servidor expone los recursos `/members` y `/admins`. El panel usa `/members`. La dirección base está en `js/config.js`; no la dupliques en otros archivos.
+El script ejecuta JSON Server con `api/db.json` y expone los recursos `/members` y `/admins`. El panel usa `/members`. La dirección base está en `js/config.js`; no la dupliques en otros archivos.
 
 Deja esa terminal abierta mientras usas la aplicación. Para detener JSON Server, presiona `Ctrl+C`.
 
 ## Abrir la aplicación
 
 1. Inicia JSON Server con los comandos anteriores.
-2. En VS Code, abre `pages/panel.html` con Live Server para usar las funciones actuales de socios.
-3. `pages/login.html` también se puede abrir con Live Server, pero su formulario es solo visual por ahora.
+2. En VS Code, abre `index.html` con Live Server para ver la portada.
+3. Abre `pages/panel.html` con Live Server para usar las funciones actuales de socios.
+4. `pages/login.html` también se puede abrir con Live Server, pero su formulario es solo visual por ahora.
+
+## Publicar la portada en GitHub Pages
+
+La portada estática está en `index.html` y usa rutas relativas para funcionar bajo la URL de proyecto de GitHub Pages. Después de integrar los cambios en `main`, abre **Settings → Pages**, selecciona **Deploy from a branch**, elige `main` y la carpeta `/ (root)`, y guarda.
+
+La portada y el login son estáticos. La API del panel usa `localhost`, así que la gestión de socios funciona al ejecutar GymApp en un entorno local, no desde la página pública de GitHub Pages.
 
 ## Organización del código
 
@@ -82,6 +90,7 @@ Deja esa terminal abierta mientras usas la aplicación. Para detener JSON Server
 | `js/config.js` | Define `API_URL`, la dirección base de la API.                                                                         |
 | `js/api.js`    | Exporta `getMembers()`, `createMember(member)` y `deleteMember(id)`. Comprueba `response.ok` y propaga errores claros. |
 | `js/panel.js`  | Carga y muestra socios; gestiona la inscripción, la eliminación y los estados de la interfaz.                          |
+| `package.json` | Declara JSON Server y el comando `npm run api`.                                                                        |
 | `api/db.json`  | Guarda los datos de ejemplo utilizados por JSON Server.                                                                |
 
 ## Estado del desarrollo
