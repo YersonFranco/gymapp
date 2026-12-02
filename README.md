@@ -11,4 +11,15 @@ Durante esta semana vas a construir esa aplicación **parte por parte**, al ritm
 
 > En la **semana 2** este mismo proyecto va a crecer. No lo borres ni empieces uno nuevo.
 
+## Ejecutar la API
+
+Los archivos de configuración de npm y la base de datos están dentro de `api/`.
+
+```bash
+npm --prefix api install
+npm --prefix api run api
+```
+
+JSON Server expone el recurso `/members`. La dirección base se configura una sola vez en `js/config.js`. Para detener el servidor, usa `Ctrl+C` en la terminal donde está corriendo.
+
 ---
